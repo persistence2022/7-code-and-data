@@ -40,3 +40,27 @@ From the data root, use two new output paths.
 The input arrays contain the continuous-angle decisions at 1.07540 for Design and 1.07595 for A24 and A20MATCH (A20). The first output reproduces results/level_changes.csv. A background fixes six of the seven levels. At the remaining level, the six possible stiff pairs give 15 unordered comparisons. A flip means that only one of the two layouts has J > 0.8. The two replacement columns distinguish changes that replace one stiff line from changes that replace both. The mixed and all-exceed columns count backgrounds with one to five exceedances and with six exceedances, respectively. Each level has 46,656 backgrounds and 699,840 comparisons. Table S21 reports the counts by level.
 
 The second output reproduces results/level_overlaps.csv for every unordered pair of levels numbered from the bottom. Its last three columns count exceedances with zero, one or two common stiff lines. The denominators are 46,656, 186,624 and 46,656, respectively. The rows for levels 4 and 5 correspond to Table 2. Each row partitions the same family of layouts.
+
+
+## Continuous-angle calculations across layout families
+
+    python -B extension/family_search.py . ../check_families
+    python -B extension/continuous_controls.py --output ../check_controls --families ../check_families/family_critical.csv
+
+Use fresh output directories. The supplied extension/results/family_critical.csv may replace the computed file in the second command. For the rotational and reflection symmetries, load transformation, angular enclosures and count definitions see [family_search.md](family_search.md).
+
+The controls use an assembly with 486 nodal coordinates and 56 relative rotations. Each of the two actions and three stiffness pairs gives seven rows in continuous_controls.csv. Six rows represent the labelled full-height layouts. The Uniform row treats the continuous ratio interval. Reference is the pure-moment model and Thrust is the equivalent horizontal force model. The column pair LoadLower and LoadUpper brackets the first multiplier at the threshold. The upper bound on the whole domain at the lower multiplier is UpperAtLowerLoad. A material point at the upper multiplier gives AttainedAtUpperLoad, the sum of Dy and Dz. Member and end indices start at one. PhiDegrees is the circumferential angle. GridCriticalLoad refers to the 1.25° and 5° grids. GridMinusUpper is relative to the upper multiplier and AbsArchiveUpperDiff compares the reference cases with the continuous-angle calculation in the spatial study. Entries without an applicable comparison are empty.
+
+The optional --families argument requests a second solution for each of the 30 attaining layouts. The resulting winning_layouts.csv gives bounds for each such layout, with AbsWitnessDiff denoting the absolute difference between the recovered and tabulated values. The lower endpoint for the entire family is checked by family_search.py. The numerical bounds use double precision with padding. For comparisons on other systems check the bracket overlap, the signs relative to 0.8 and agreement at a common material point. Multiple points related by symmetry may attain the same index.
+
+For each family, Figure 8 plots one million times (ω − α)/(ω + α). Here α is the All upper multiplier and ω is the lower multiplier for the selected family. At a fixed λ strictly between these multipliers, a sufficient relative perturbation bound is the smaller of 1 − α/λ and ω/λ − 1, with the perturbation strictly below that bound. Cycle counts, fatigue curves and zero ranges are fixed.
+
+## Finite changes in restraint
+
+    python -B extension/finite_changes.py --output ../check_transfer
+
+The calculations use the grid in Section S15.4. Each row of finite_changes.csv compares one target with 0000000 at TargetCritical. RefCritical is the separate crossing of 0000000. Span is in metres. The four targets are 0000300, 2333033, 2323033 and 2334133. Read layout strings as text to retain leading zeros. For each target there are three spans, two load representations and three stiffness pairs. The four layouts are held fixed when the span changes.
+
+The governing point is that of the target. Dy0 and Dz0 refer to the reference at this point. Dy and Dz refer to the target. The horizontal direction is optimised independently in each layout. Offset is the reference maximum minus its sum at this point. DeltaJ equals DeltaDy + DeltaDz − Offset. SignedX, SignedY and SignedZ give the signed coefficients before stress factors for unit inputs normalised in N mm. The corresponding names ending in 0 give the reference values. The units are MPa per N mm. The thrust case includes the force and the reduced master moment for each horizontal input. The stress recovery row is fixed during each subtraction.
+
+The 504 rows of level_transfer.csv give the individual level contributions DeltaX, DeltaY and DeltaZ from the changed adjoint and the reference solution in Section S15.6. Group by span, loading, stiffness pair and target. Their sums reproduce the differences between the corresponding signed coefficients. TransferErrorScaled divides the largest absolute discrepancy across the three inputs by the largest absolute coefficient over both states and the three inputs. Use the signed contribution divided by the signed total for the fractions in Section 4.7. The channel increments use the nonlinear fatigue law directly.

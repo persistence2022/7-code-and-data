@@ -15,6 +15,11 @@ Extract the archive before running any command. Use the directory containing thi
     python -B extension/pattern_counts.py --results ../check_levels --output ../check_patterns.csv
     python -B extension/level_changes.py --results ../check_levels --output ../check_changes.csv --overlaps ../check_overlaps.csv
     python -B extension/grid_extension.py --output ../check_grid
+    python -B extension/family_search.py . ../check_families
+    python -B extension/continuous_controls.py --output ../check_controls --families ../check_families/family_critical.csv
+    python -B extension/finite_changes.py --output ../check_transfer
+
+Table 4 combines the five discrete families in family_critical.csv with uniform intervals in continuous_controls.csv. The independent calculation also produces winning_layouts.csv at the 30 attaining layouts. The 54 positions in load_sweep.csv supply Table S22 and the lower panels of Figure 8. The finite_changes.csv and level_transfer.csv tables give pointwise damage differences and signed transfer changes for Section 4.7 and Table S23. In extension/README.md and extension/family_search.md, see the definitions, bounds and comparison rules. All six tables are in extension/results.
 
 The layout scope reproduces the uniform and fixed full-height comparisons in Table 1 and Sections S14.1–S14.6. Run the level-wise search, independent verification, pattern counts and grid study separately. For a shorter check, replace ../check_levels in the verification and counting commands by level_search/results to use the supplied arrays. The unified driver does not run these additional studies.
 
@@ -46,8 +51,9 @@ The scripts read the supplied results inside the data root. Figure 3 uses the cr
 
     python -B artwork/refine_main.py artwork/inputs/Main ../replay_drawings ../replay_drawings ../replay_article_figures
     python -B artwork/refine_si.py artwork/inputs/Supplementary ../replay_article_figures/Supplementary
+    python -B artwork/load_sensitivity.py --data-root . --output ../replay_sensitivity
 
-Add Figure_S15.pdf from ../replay_drawings to ../replay_article_figures/Supplementary. A new folder for each run prevents overwriting earlier exports. The guide below describes the original modules and uses their output numbers.
+Figure 8 uses the article number directly. Its script reads extension/results/family_critical.csv and extension/results/load_sweep.csv and writes PDF, SVG and a 600 dpi PNG. It needs ReportLab, PyMuPDF and Times New Roman. Supply --fonts with the path to the font directory if necessary. Add Figure_S15.pdf from ../replay_drawings to ../replay_article_figures/Supplementary. A new folder for each run prevents overwriting earlier exports. The guide below describes the original modules and uses their output numbers.
 
 ## Computational modules
 
