@@ -1,0 +1,53 @@
+[
+  {
+    "pair": "Design",
+    "load": 1.0754,
+    "orbits": 35072,
+    "exceeding_orbits": 592,
+    "individual": 4736,
+    "disagreements": 0,
+    "comparison_norm": 0.18312625546732852,
+    "retained_ends": 8,
+    "omitted_bound": 0.7767668008315474,
+    "comparison_clearance": 2.612662419743117e-09,
+    "max_depth": 19,
+    "lower_bracket_clearance": 7.8499640121521e-10,
+    "cap_clearance": 1.2741696586715534e-11,
+    "upper_bracket_exceeded": true,
+    "attained_within_1e_10": true
+  },
+  {
+    "pair": "A24",
+    "load": 1.07595,
+    "orbits": 35072,
+    "exceeding_orbits": 3117,
+    "individual": 24936,
+    "disagreements": 0,
+    "comparison_norm": 0.19220998021759658,
+    "retained_ends": 8,
+    "omitted_bound": 0.7760072496658549,
+    "comparison_clearance": 3.0923485994094335e-11,
+    "max_depth": 19,
+    "lower_bracket_clearance": 3.233634138233299e-09,
+    "cap_clearance": 1.0562883900888664e-11,
+    "upper_bracket_exceeded": true,
+    "attained_within_1e_10": true
+  },
+  {
+    "pair": "A20MATCH",
+    "load": 1.07595,
+    "orbits": 35072,
+    "exceeding_orbits": 2052,
+    "individual": 16416,
+    "disagreements": 0,
+    "comparison_norm": 0.1919164706445703,
+    "retained_ends": 8,
+    "omitted_bound": 0.7759969794052421,
+    "comparison_clearance": 1.3787004871090858e-10,
+    "max_depth": 19,
+    "lower_bracket_clearance": 3.582447449801407e-09,
+    "cap_clearance": 1.0843104192304054e-11,
+    "upper_bracket_exceeded": true,
+    "attained_within_1e_10": true
+  }
+]

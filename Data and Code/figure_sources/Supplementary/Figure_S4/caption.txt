@@ -1,0 +1,1 @@
+Figure S4. Phase effects at fixed marginal cycles. (a) Dimensionless signals $M_{1} = sin(t)$ and $M_{2} = sin(t + φ)$ at $φ = 0°$ and 180°. (b) Synchronous stress $σ = M_{1} + 0.5M_{2}$. (c) Analytical and sampled ranges $R_{σ}(φ)$ at 37 phases with 16,384 samples per period. (d) Range-power ratios $[R_{σ}(φ)/R_{σ}(180°)]^{p}$ for $p = 3 and 5$.

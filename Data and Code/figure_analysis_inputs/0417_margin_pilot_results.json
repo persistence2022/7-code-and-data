@@ -1,0 +1,71 @@
+{
+  "source_rows": 912,
+  "grid_rows": 164,
+  "cases": [
+    {
+      "CaseID": "D17_section_legacy",
+      "archived_signed_max": 0.587089395338646,
+      "upper_at_zero": 0.5870966489522181,
+      "conditional_epsilon_limit": 0.08092598018515673,
+      "root_status": "crossing_bracketed",
+      "finite_domain_epsilon_limit": 3.169444316999778,
+      "baseline_relative_error": 1.214218386911974e-14,
+      "root_bracket": [
+        0.08092598018492936,
+        0.0809259801853841
+      ],
+      "upper_at_root": 0.8000000000004066,
+      "controlling_member_at_zero": 148,
+      "controlling_member_at_root": 148
+    },
+    {
+      "CaseID": "D17_section_plate_all_conditional",
+      "archived_signed_max": 0.554278468756135,
+      "upper_at_zero": 0.5542863657993977,
+      "conditional_epsilon_limit": 0.096464384350611,
+      "root_status": "crossing_bracketed",
+      "finite_domain_epsilon_limit": 3.1725454521183645,
+      "baseline_relative_error": 1.2330093551557712e-14,
+      "root_bracket": [
+        0.09646438435038363,
+        0.09646438435083837
+      ],
+      "upper_at_root": 0.7999999999998235,
+      "controlling_member_at_zero": 33,
+      "controlling_member_at_root": 33
+    },
+    {
+      "CaseID": "D17_section_plate_to_leg",
+      "archived_signed_max": 0.590356766967595,
+      "upper_at_zero": 0.5972943957332355,
+      "conditional_epsilon_limit": 0.07629864399291364,
+      "root_status": "crossing_bracketed",
+      "finite_domain_epsilon_limit": 3.1696504758482913,
+      "baseline_relative_error": 1.6066162834027447e-14,
+      "root_bracket": [
+        0.07629864399268627,
+        0.07629864399314101
+      ],
+      "upper_at_root": 0.8000000000003491,
+      "controlling_member_at_zero": 45,
+      "controlling_member_at_root": 45
+    },
+    {
+      "CaseID": "D17_section_rigid",
+      "archived_signed_max": 0.611288922753092,
+      "upper_at_zero": 0.6114795348766373,
+      "conditional_epsilon_limit": 0.06998410817709555,
+      "root_status": "crossing_bracketed",
+      "finite_domain_epsilon_limit": 3.173335866026978,
+      "baseline_relative_error": 1.3652119709557914e-14,
+      "root_bracket": [
+        0.06998410817686818,
+        0.06998410817732292
+      ],
+      "upper_at_root": 0.7999999999994428,
+      "controlling_member_at_zero": 142,
+      "controlling_member_at_root": 142
+    }
+  ],
+  "interpretation": "Exploratory screening-margin sensitivity to hypothetical envelope-relative transfer errors, conditional on archived kernel and envelopes; not an actual CTJ error bound or a physical safety margin."
+}
