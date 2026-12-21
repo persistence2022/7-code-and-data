@@ -100,11 +100,6 @@ def refine(i, source, target, paths, fonts):
         change("rows", "of 912 pairs")
     elif i == 7:
         change("Norm", "Residual norm", size=8.2)
-    elif i == 8:
-        change("CTJ minimum", "min(A24, A20)", left=True)
-        change("Transformed load", "Transformed load λ/(1 + λ)", size=9.35)
-        change("Squared load multiplier", "Squared load multiplier λ²", size=9.35)
-        change("Minimum lower bound (%)", "Minimum lower bound (%)", size=9.35)
     elif i == 9:
         change("Maximum extra upper", "Maximum excess over")
         change("bound (%)", "shared-sign bound (%)", size=9.5)
@@ -175,7 +170,7 @@ def main():
     paths = {k: args.fonts / f for k, f in
              [("R", "times.ttf"), ("I", "timesi.ttf"), ("B", "timesbd.ttf")]}
     fonts = {k: pdf.Font(fontfile=str(v)) for k, v in paths.items()}
-    for i in range(1, 15):
+    for i in (*range(1, 8), *range(9, 15)):
         refine(i, args.source, args.target, paths, fonts)
 
 

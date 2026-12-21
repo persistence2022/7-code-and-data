@@ -161,9 +161,9 @@ def render(root, output, fonts):
         doc.set_metadata({})
         plot = doc[0]
         assert not plot.get_images()
-        (output / 'Figure_8.pdf').write_bytes(doc.tobytes(garbage=4, deflate=True, no_new_id=True))
-        (output / 'Figure_8.svg').write_text(plot.get_svg_image(text_as_path=1), encoding='utf-8')
-        plot.get_pixmap(dpi=600).save(output / 'Figure_8.png')
+        (output / 'Figure_9.pdf').write_bytes(doc.tobytes(garbage=4, deflate=True, no_new_id=True))
+        (output / 'Figure_9.svg').write_text(plot.get_svg_image(text_as_path=1), encoding='utf-8')
+        plot.get_pixmap(dpi=600).save(output / 'Figure_9.png')
 
 
 if __name__ == '__main__':

@@ -387,8 +387,8 @@ def figure(d,root):
     d.line(242,382,461,382,PALE,.7)
     d.arrow(232,378,232,389)
     d.panel(5,399,"f","Sensitivity and screening")
-    d.text(157,399,"Vary the span, wall thickness and horizontal loading.",10,"R",MUTED)
-    d.text(5,418,"At λ = 1.0754 for the design pair, 4,736 layouts exceed 0.8. All six full-height layouts pass.",10.5,"B")
+    d.text(157,399,"Vary span, wall thickness, load path and joint offset.",10,"R",MUTED)
+    d.text(5,418,"Fix the observed levels. Stop if all remaining layouts give the same threshold decision.",10.5,"B")
     d.group("f. Sensitivity and screening")
     d.save()
 

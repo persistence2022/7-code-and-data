@@ -20,8 +20,14 @@ Extract the archive before running any command. Use the directory containing thi
     python -B extension/finite_changes.py --output ../check_transfer
     python -B extension/placement_windows.py --output ../check_windows
     python -B extension/rotation_demand.py --output ../rotation_output
+    python -B extension/conditional_screening.py --output ../conditional
+    python -B extension/connection_sensitivity.py . ../connection_results
 
-Table 4 combines the five discrete families in family_critical.csv with uniform intervals in continuous_controls.csv. The independent calculation also produces winning_layouts.csv at the 30 attaining layouts. The 54 positions in load_sweep.csv supply Table S22 and the lower panels of Figure 8. The finite_changes.csv and level_transfer.csv tables give pointwise damage differences and signed transfer changes for Section 4.7 and Table S23. In extension/README.md and extension/family_search.md, see the definitions, bounds and comparison rules. These six tables are in extension/results.
+For Tables 6 and 7 and Section S15.9, run extension/conditional_screening.py. It expands the symmetry classes before grouping completions. The seven conditional tables in extension/results include the two-observation counts, the optimal coverage for each first level and the load brackets of the passing subsets. Use the individual assessment multiplier of each case. Details are in extension/conditional_screening.md.
+
+For Section 4.10 and Section S15.10, run extension/connection_sensitivity.py. The file offset_sensitivity.csv covers 90 fixed-layout crossings. The file rotation_envelopes.csv gives 12 sets of rotation demands and bounds. The two assumed arm lengths change both the moment arm and the elastic member length. Keep the physical spring stiffnesses fixed. See extension/connection_sensitivity.md for the equilibrium equations and the angular bounds.
+
+Table 4 combines the five discrete families in family_critical.csv with uniform intervals in continuous_controls.csv. The independent calculation also produces winning_layouts.csv at the 30 attaining layouts. The 54 positions in load_sweep.csv supply Table S22 and the lower panels of Figure 9. The finite_changes.csv and level_transfer.csv tables give pointwise damage differences and signed transfer changes for Section 4.7 and Table S23. In extension/README.md and extension/family_search.md, see the definitions, bounds and comparison rules. These six tables are in extension/results.
 
 The same directory contains paired_points.csv (630 crossing brackets), paired_summary.csv (42 cases, including the seven pure-moment Design cases in Table 5), windows.csv (six cross-model comparisons in Table S24) and level_gaps.csv (54 comparisons of level 4 with the other levels). The six rows in rotation_demand.csv give the spring rotation demands for isolated torque in Section S15.8. Import word, choice and Layout as text to retain all seven digits. The two standalone commands for these five files use the supplied family search and continuous controls. The equivalent formal Python scopes windows and rotation place the respective results in subdirectories of the same names. See extension/README.md for the input dependencies, definitions and comparison rules.
 
@@ -37,27 +43,29 @@ The plotting modules use local output numbers. Use the following map when relati
 
 | Archive figure | Article figure |
 |---|---|
-| 12 | 2 |
-| 6 | 4 |
-| 9 | 5 |
-| 10 | 6 |
-| 2 | 7 |
+| 12 | 3 |
+| 6 | 5 |
+| 9 | 6 |
+| 10 | 7 |
+| 2 | 8 |
 | 3, 4, 5, 7, 8, 11 | S9, S10, S11, S12, S13, S14, respectively |
-| S1 to S8 | S1 to S8 |
+| S1 to S7 | S1 to S7 |
+| S8 | 2 and S8, drawn from the order bounds and profiles |
 
-The intervals for the full-height comparisons are in spatial_study/results/decision_bands.csv. The supplementary tables S1 to S18 retain their numbering. For the published graphics, the three programs below create native PowerPoint sources for Figure 1, the graphical abstract, Figure 3, panel 6(a) and Figure S15. Run from the same data directory with Microsoft PowerPoint for Windows, the Times New Roman fonts, pywin32, PyMuPDF and ReportLab. The latter packages can be installed separately using python -m pip install pywin32 PyMuPDF reportlab. The numerical studies above do not use Office.
+The intervals for the full-height comparisons are in spatial_study/results/decision_bands.csv. The supplementary tables S1 to S18 retain their numbering. For the published graphics, the three programs below create native PowerPoint sources for Figure 1, the graphical abstract, Figure 4, panel 7(a) and Figure S15. Run from the same data directory with Microsoft PowerPoint for Windows, the Times New Roman fonts, pywin32, PyMuPDF and ReportLab. The latter packages can be installed separately using python -m pip install pywin32 PyMuPDF reportlab. The numerical studies above do not use Office.
 
     python -B artwork/powerpoint_artwork.py --data-root . --output ../replay_drawings
     python -B artwork/layouts.py --data-root . --output ../replay_drawings
     python -B artwork/supplementary_port.py --data-root . --output ../replay_drawings
 
-The scripts read the supplied results inside the data root. Figure 3 uses the critical-load brackets and extension/results/grid_summary.csv as controls. The following commands apply the journal lettering to the quantitative plot layers and assemble the final vector graphics. The two input directories contain the numerical plotting layers used by the lettering scripts. Use the crosswalk above after rerunning the underlying Python or MATLAB plotting modules if regenerating these layers from scratch.
+The scripts read the supplied results inside the data root. Figure 4 uses the critical-load brackets and extension/results/grid_summary.csv as controls. The following commands apply the journal lettering to the quantitative plot layers and assemble the final vector graphics. The two input directories contain the numerical plotting layers used by the lettering scripts. Use the crosswalk above after rerunning the underlying Python or MATLAB plotting modules if regenerating these layers from scratch.
 
     python -B artwork/refine_main.py artwork/inputs/Main ../replay_drawings ../replay_drawings ../replay_article_figures
     python -B artwork/refine_si.py artwork/inputs/Supplementary ../replay_article_figures/Supplementary
+    python -B artwork/order_curves.py --data-root . --output ../replay_article_figures
     python -B artwork/load_sensitivity.py --data-root . --output ../replay_sensitivity
 
-Figure 8 uses the article number directly. Its script reads extension/results/family_critical.csv and extension/results/load_sweep.csv and writes PDF, SVG and a 600 dpi PNG. It needs ReportLab, PyMuPDF and Times New Roman. Supply --fonts with the path to the font directory if necessary. Add Figure_S15.pdf from ../replay_drawings to ../replay_article_figures/Supplementary. A new folder for each run prevents overwriting earlier exports. The guide below describes the original modules and uses their output numbers.
+Figures 2 and S8 use spatial_study/results/order_bounds.csv and order_profiles.csv. The two functions in Figure 2(a) are defined in Section 3.2. The lettering program skips S8. Figure 9 uses the article number directly. Its script reads extension/results/family_critical.csv and extension/results/load_sweep.csv and writes PDF, SVG and a 600 dpi PNG. It needs ReportLab, PyMuPDF and Times New Roman. Supply --fonts with the path to the font directory if necessary. Add Figure_S15.pdf from ../replay_drawings to ../replay_article_figures/Supplementary. A new folder for each run prevents overwriting earlier exports. The guide below describes the original modules and uses their output numbers.
 
 ## Computational modules
 

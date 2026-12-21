@@ -211,7 +211,7 @@ if __name__=="__main__":
     app=dynamic.Dispatch("PowerPoint.Application")
     levels=json.loads((args.data_root/"level_search/results/summary.json").read_text(encoding="utf-8-sig"))
     rows={r["pair"]:r for r in levels}
-    d=Native(app,out/"Figure_3",465,315,"Stiffness assignments over all seven levels")
+    d=Native(app,out/"Figure_4",465,315,"Stiffness assignments over all seven levels")
     try:
         crossings(d,args.data_root,rows)
         d.group("a. Continuous-angle load multipliers")
@@ -221,6 +221,6 @@ if __name__=="__main__":
         d.group("c. Tower members and level-wise plan")
         d.save()
     finally:d.close()
-    d=Native(app,out/"Figure_6a",158,159,"Assignment of the 56 rotational springs to two zones")
+    d=Native(app,out/"Figure_7a",158,159,"Assignment of the 56 rotational springs to two zones")
     try:partitions(d,args.data_root)
     finally:d.close()
