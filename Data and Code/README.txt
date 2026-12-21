@@ -16,8 +16,12 @@ Extract the archive before running any command. Use the directory containing thi
     python -B extension/family_search.py . ../check_families
     python -B extension/continuous_controls.py --output ../check_controls --families ../check_families/family_critical.csv
     python -B extension/finite_changes.py --output ../check_transfer
+    python -B extension/placement_windows.py --output ../check_windows
+    python -B extension/rotation_demand.py --output ../rotation_output
 
-Table 4 combines the five discrete families in family_critical.csv with uniform intervals in continuous_controls.csv. The independent calculation also produces winning_layouts.csv at the 30 attaining layouts. The 54 positions in load_sweep.csv supply Table S22 and the lower panels of Figure 8. The finite_changes.csv and level_transfer.csv tables give pointwise damage differences and signed transfer changes for Section 4.7 and Table S23. In extension/README.md and extension/family_search.md, see the definitions, bounds and comparison rules. All six tables are in extension/results.
+Table 4 combines the five discrete families in family_critical.csv with uniform intervals in continuous_controls.csv. The independent calculation also produces winning_layouts.csv at the 30 attaining layouts. The 54 positions in load_sweep.csv supply Table S22 and the lower panels of Figure 8. The finite_changes.csv and level_transfer.csv tables give pointwise damage differences and signed transfer changes for Section 4.7 and Table S23. In extension/README.md and extension/family_search.md, see the definitions, bounds and comparison rules. These six tables are in extension/results.
+
+The same directory contains paired_points.csv (630 crossing brackets), paired_summary.csv (42 cases, including the seven pure-moment Design cases in Table 5), windows.csv (six cross-model comparisons in Table S24) and level_gaps.csv (54 comparisons of level 4 with the other levels). The six rows in rotation_demand.csv give the spring rotation demands for isolated torque in Section S15.8. Import word, choice and Layout as text to retain all seven digits. The two standalone commands for these five files use the supplied family search and continuous controls. The equivalent formal Python scopes windows and rotation place the respective results in subdirectories of the same names. See extension/README.md for the input dependencies, definitions and comparison rules.
 
 The layout scope reproduces the uniform and fixed full-height comparisons in Table 1 and Sections S14.1–S14.6. Run the level-wise search, independent verification, pattern counts and grid study separately. For a shorter check, replace ../check_levels in the verification and counting commands by level_search/results to use the supplied arrays. The unified driver does not run these additional studies.
 
@@ -70,10 +74,12 @@ python run_article.py --mode verify --scope all --output ../python_verify
 python run_article.py --mode smoke --scope mechanical --output ../python_mechanical_smoke
 python -B run_article.py --mode formal --scope matched_benchmark --output ../python_matched_formal
 python -B run_article.py --mode formal --scope layout --output ../python_layout
+python -B run_article.py --mode formal --scope windows --output ../python_windows
+python -B run_article.py --mode formal --scope rotation --output ../python_rotation
 
 Use a new output directory for each execution. Verification checks the supplied file hashes. Smoke mode checks the calculation modules and a reduced set of cases. Formal mode executes the numerical studies for the selected scope. Follow the single-thread settings in the guide for timing. Run timing experiments without other intensive tasks.
 
-The MATLAB all scope covers legacy, mechanical, near_threshold, matched_benchmark, spatial, tower_benchmark, connection_mapping and layout. The enhancements scope selects the last four. The Python all scope verifies file integrity. Python numerical scopes are legacy, mechanical, near_threshold, matched_benchmark and layout. The two entries run independently and leave their results in the specified output directories.
+The MATLAB all scope covers legacy, mechanical, near_threshold, matched_benchmark, spatial, tower_benchmark, connection_mapping and layout. The enhancements scope selects the last four. The Python all scope verifies file integrity. Python numerical scopes are legacy, mechanical, near_threshold, matched_benchmark, layout, windows and rotation. The two entries run independently and leave their results in the specified output directories.
 
 INDEPENDENT NUMERICAL CHECKS
 python code/independent_checks/check_bounds.py --output ../independent_bounds

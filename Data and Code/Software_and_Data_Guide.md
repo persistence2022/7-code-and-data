@@ -18,8 +18,12 @@ Extract the archive before running any command. Use the directory containing thi
     python -B extension/family_search.py . ../check_families
     python -B extension/continuous_controls.py --output ../check_controls --families ../check_families/family_critical.csv
     python -B extension/finite_changes.py --output ../check_transfer
+    python -B extension/placement_windows.py --output ../check_windows
+    python -B extension/rotation_demand.py --output ../rotation_output
 
-Table 4 combines the five discrete families in family_critical.csv with uniform intervals in continuous_controls.csv. The independent calculation also produces winning_layouts.csv at the 30 attaining layouts. The 54 positions in load_sweep.csv supply Table S22 and the lower panels of Figure 8. The finite_changes.csv and level_transfer.csv tables give pointwise damage differences and signed transfer changes for Section 4.7 and Table S23. In extension/README.md and extension/family_search.md, see the definitions, bounds and comparison rules. All six tables are in extension/results.
+Table 4 combines the five discrete families in family_critical.csv with uniform intervals in continuous_controls.csv. The independent calculation also produces winning_layouts.csv at the 30 attaining layouts. The 54 positions in load_sweep.csv supply Table S22 and the lower panels of Figure 8. The finite_changes.csv and level_transfer.csv tables give pointwise damage differences and signed transfer changes for Section 4.7 and Table S23. In extension/README.md and extension/family_search.md, see the definitions, bounds and comparison rules. These six tables are in extension/results.
+
+The same directory contains paired_points.csv (630 crossing brackets), paired_summary.csv (42 cases, including the seven pure-moment Design cases in Table 5), windows.csv (six cross-model comparisons in Table S24) and level_gaps.csv (54 comparisons of level 4 with the other levels). The six rows in rotation_demand.csv give the spring rotation demands for isolated torque in Section S15.8. Import word, choice and Layout as text to retain all seven digits. The two standalone commands for these five files use the supplied family search and continuous controls. The equivalent formal Python scopes windows and rotation place the respective results in subdirectories of the same names. See extension/README.md for the input dependencies, definitions and comparison rules.
 
 The layout scope reproduces the uniform and fixed full-height comparisons in Table 1 and Sections S14.1–S14.6. Run the level-wise search, independent verification, pattern counts and grid study separately. For a shorter check, replace ../check_levels in the verification and counting commands by level_search/results to use the supplied arrays. The unified driver does not run these additional studies.
 
@@ -101,7 +105,7 @@ Use a study scope in place of `all` to run only the required calculation. All sc
 | `near_threshold` | Exploratory 41-load grid and whole-stiffness-interval decisions |
 | `matched_benchmark` | Matched endpoint, Taylor, derivative and combined enclosure comparisons |
 | `spatial` | Height and east–west partitions with two-parameter stiffness bounds (Fig. 10) |
-| `layout` | Column-line assignment, branch slopes, crossings and angle enclosures and load-independent ordering (Figs. 12 and S8, Tables 5 and 6 and Tables S14 to S18) |
+| `layout` | Column-line assignment, branch slopes, crossings and angle enclosures and load-independent ordering (Figs. 12 and S8, Tables S14 to S18) |
 | `tower_benchmark` | Actual-tower direct and bounded solver comparisons |
 | `connection_mapping` | Work-conjugate CTJ mapping and unloaded short-beam comparisons |
 | `enhancements` | The `spatial`, `tower_benchmark`, `connection_mapping` and `layout` scopes |
@@ -118,7 +122,7 @@ run_article('formal','tower_benchmark','../study_runs/tower_formal')
 
 ## Independent Python workflow
 
-The Python entry verifies the complete distribution. Its numerical scopes are `legacy`, `mechanical`, `near_threshold`, `matched_benchmark` and `layout`. The layout check solves the augmented structural system, evaluates the matched layouts and plotted trajectories, and bounds the continuous angles with an independent stiffness enclosure. It computes the inward-rounded decision intervals of Table 6 from the crossing brackets. For Table S17 it verifies the 21 load brackets in spatial_study/results/critical_load_intervals.csv and the class effects in critical_load_effects.csv. For Figure 12(f) and Table S18 the Python calculation checks all 24 common-point comparisons in channel_exchange.csv by a full direction search, direct summation and independent recovery of the section harmonics.
+The Python entry verifies the complete distribution. Its numerical scopes are `legacy`, `mechanical`, `near_threshold`, `matched_benchmark`, `layout`, `windows` and `rotation`. The layout check solves the augmented structural system, evaluates the matched layouts and plotted trajectories, and bounds the continuous angles with an independent stiffness enclosure. It computes the inward-rounded intervals in decision_bands.csv from the crossing brackets. For Table S17 it verifies the 21 load brackets in spatial_study/results/critical_load_intervals.csv and the class effects in critical_load_effects.csv. For Figure 12(f) and Table S18 the Python calculation checks all 24 common-point comparisons in channel_exchange.csv by a full direction search, direct summation and independent recovery of the section harmonics.
 
 ```text
 python -B run_article.py --mode verify --scope all --output ../study_runs/python_verify
@@ -127,6 +131,8 @@ python -B run_article.py --mode formal --scope mechanical --output ../study_runs
 python -B run_article.py --mode formal --scope near_threshold --output ../study_runs/python_near_threshold
 python -B run_article.py --mode formal --scope matched_benchmark --output ../study_runs/python_matched
 python -B run_article.py --mode formal --scope layout --output ../study_runs/python_layout
+python -B run_article.py --mode formal --scope windows --output ../study_runs/python_windows
+python -B run_article.py --mode formal --scope rotation --output ../study_runs/python_rotation
 ```
 
 The unified Python entry does not execute MATLAB. Its `all`, `enhancements`, `spatial`, `tower_benchmark` and `connection_mapping` scopes support integrity verification only. Use the MATLAB entry for the corresponding full numerical studies. The connection package additionally supplies the independent algebraic Python command below.

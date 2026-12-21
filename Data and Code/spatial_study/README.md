@@ -19,7 +19,7 @@ The MATLAB layout calculation considers a design contrast and two pairs of conne
 
 ## Files from the layout calculation
 
-* layouts/layouts.csv gives all 27 assignments and their thresholds. layouts/uniform_bounds.csv gives the uniform intervals. Table 5 and Table S14 use these cases.
+* layouts/layouts.csv gives all 27 assignments and their thresholds. layouts/uniform_bounds.csv gives the uniform intervals. Table S14 uses these cases.
 * layouts/contrast.csv contains the tied-branch derivatives and finite differences for Table S15. layouts/angle_check.csv contains the angular refinements for Table S16. A zero direction step denotes analytic maximization over the loading direction.
 * exchange/exchange.csv encloses the six mixed maxima at 1.0756. Attained and Upper bound each maximum from below and above.
 * angles/angle_enclosures.csv bounds the uniform ratios from 0.1 to 10 at 1.0762. extended/angle_enclosures.csv covers 0.048 to 10 at 1.0760. The last GlobalAcceptedBound applies to all accepted cells once Remaining is zero. The second table is stored as extended_angles.csv in the supplied results.
@@ -29,7 +29,7 @@ The MATLAB layout calculation considers a design contrast and two pairs of conne
 
 The file crossings/channel_exchange.csv contains the eight comparisons between adjacent and opposite assignments at each stiffness pair. The search uses the original 1.25 degree and 5 degree grids and matches maximizing rows modulo 180 degrees in loading direction. The common point and direction are identified by Member, End, Phi and Theta. The signed coefficients Ay and Az multiply the original moments before load scaling. Dy and Dz denote the range-only channel indices at multiplier 1.0756. The separate VerticalMax columns give the analytical circumferential maxima of the vertical-axis moment contribution over all member ends. Delta columns use adjacent minus opposite. VerticalSharePercent divides DeltaZ by DeltaIndex and multiplies by 100. It describes the difference between layouts. Figure 12(f) uses the design rows with Xplus+Yplus and Xplus+Xminus. Table S18 covers all three stiffness pairs.
 
-The Python layout calculation writes decision_bands.csv for Table 6. It uses the latest upper crossing among the layouts that exceed the threshold and the earliest lower crossing among those that pass. The increments above unit load are percentages. Each lower limit is rounded up and each upper limit down to four decimals. To recalculate only Table 6, run the following command from the directory containing run_article.py with a new output name.
+The Python layout calculation writes decision_bands.csv for the continuous-angle crossings. It uses the latest upper crossing among the layouts that exceed the threshold and the earliest lower crossing among those that pass. The increments above unit load are percentages. Each lower limit is rounded up and each upper limit down to four decimals. To recalculate only the decision bands, run the following command from the directory containing run_article.py with a new output name.
 
     python -B spatial_study/decision_bands.py decision_bands.csv
 
@@ -44,5 +44,7 @@ For each accepted cell, the comparison uses all breakpoints of its upper curve i
 The file ordering/order_profiles.csv gives lower bounds at 201 points per comparison in the coordinate lambda/(1+lambda). The endpoints are the fifth-power and cubic limits. The proof uses the complete breakpoint set and does not interpolate the plotted samples. The independent results are in independent_order.csv in the Python layout output.
 
 ## Figure sources
+
+Figures 10 and 12 in this module correspond to Figures 6 and 2 in the article, respectively.
 
 plot_spatial_study.m generates Figure 10. plot_exchange.m generates Figure 12. plot_range_order.m generates Figure S8 from order_bounds.csv and order_profiles.csv. It takes the ordering folder and the desired figure destination as arguments. The main software and data guide gives commands for plotting the retained values. For separate output directories the four arguments of plot_exchange are the paths folder, angles folder, figure destination and crossings folder. The crossings folder supplies both the load effects and the paired channel table. If the fourth argument is omitted, the crossing table is read from the first folder.

@@ -11,3 +11,10 @@ The three decision arrays cover all 279,936 assignments for each stiffness pair.
 
 
 [First crossings and load sensitivity](Data%20and%20Code/extension/family_search.md) covers the pure moments and equivalent horizontal force for each stiffness pair. The six cases include 30 discrete family brackets, the continuous uniform controls, 54 interior load positions and 72 paired calculations of finite changes in restraint. Table 4 and Figure 8 use the bracket endpoints before rounding. The [reproduction commands](Data%20and%20Code/README.txt) also cover the common-point decomposition and the independent equilibrium calculation.
+
+The seven structural models in Table 5 and Table S24 share a span of 17 m. One is the original tower and each of the other six has a single change of 0.01 mm in diagonal wall thickness. The [crossing brackets](Data%20and%20Code/extension/results/paired_points.csv) cover the uniform sweep, six full-height layouts and eight level-wise candidates in each of 42 cases. The [common intervals](Data%20and%20Code/extension/results/windows.csv) distinguish a missed exceedance at the same load across all seven models from one at a model-specific load. Read the seven-digit layout identifiers as text to preserve leading zeros.
+
+[Spring rotations](Data%20and%20Code/extension/results/rotation_demand.csv) compare the tower response to isolated torque with the angular spans of the local connection calculations. The [calculation guide](Data%20and%20Code/extension/README.md) describes the input spectra, restraints and output fields. Run the windows and rotation calculations from the Data and Code directory in separate new output directories.
+
+    python -B run_article.py --mode formal --scope windows --output ../study_windows
+    python -B run_article.py --mode formal --scope rotation --output ../study_rotation

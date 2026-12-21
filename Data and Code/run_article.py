@@ -46,10 +46,12 @@ def channel_signs(out):
         w.writerows(summary)
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--mode',choices=['verify','modules','smoke','formal','figures'],default='verify');ap.add_argument('--scope',choices=['all','legacy','mechanical','near_threshold','matched_benchmark','enhancements','spatial','layout','tower_benchmark','connection_mapping'],default='all');ap.add_argument('--output',type=Path)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--mode',choices=['verify','modules','smoke','formal','figures'],default='verify');ap.add_argument('--scope',choices=['all','legacy','mechanical','near_threshold','matched_benchmark','enhancements','spatial','layout','tower_benchmark','connection_mapping','windows','rotation'],default='all');ap.add_argument('--output',type=Path)
     a=ap.parse_args()
     if a.mode!='verify' and a.scope in ['all','enhancements','spatial','tower_benchmark','connection_mapping']:
-        ap.error('Use run_article in MATLAB for this numerical scope. Python --mode verify checks all supplied files. Existing Python numerical scopes are legacy, mechanical, near_threshold, matched_benchmark and layout.')
+        ap.error('Use run_article in MATLAB for this numerical scope. Python --mode verify checks all supplied files. Existing Python numerical scopes are legacy, mechanical, near_threshold, matched_benchmark, layout, windows and rotation.')
+    if a.scope in ('windows','rotation') and a.mode not in ('formal','verify'):
+        ap.error('Use --mode formal or --mode verify for the windows and rotation scopes.')
     stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out=a.output.resolve() if a.output else ROOT.parent/'calculation_outputs'/('article_'+stamp)
     assert not out.exists(),'Output must be new; retained results are never overwritten.';out.mkdir(parents=True)
@@ -66,6 +68,9 @@ def main():
     report['distribution_verification']={'status':'PASS','files':len(distribution)}
     for scope,folder in [('spatial','spatial_study'),('layout','spatial_study'),('tower_benchmark','tower_solver_benchmark'),('connection_mapping','connection_mapping')]:
         if a.scope in ['all','enhancements',scope]:report[scope+'_input_verification']=verify_mechanical(folder)
+    if a.mode=='formal' and a.scope in ('windows','rotation'):
+        program={'windows':'placement_windows.py','rotation':'rotation_demand.py'}[a.scope]
+        call(a.scope,['-B',ROOT/'extension'/program,'--output',out/a.scope])
     if a.scope=='layout' and a.mode in ('smoke','formal','modules'):
         lm='formal' if a.mode=='formal' else 'smoke'
         call('layout_'+lm,[ROOT/'spatial_study/check_layouts.py','--mode',lm,'--output',out/'layout'])

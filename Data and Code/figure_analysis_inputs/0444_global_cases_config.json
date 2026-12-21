@@ -1,7 +1,4 @@
 {
-  "Version": "analysis",
-  "CreatedAt": "2026-09-15",
-  "Title": "Connection model adequacy and nominal fatigue constraints in lattice wind turbine towers",
   "Cases": [
     {
       "CaseID": "D17_section_legacy",

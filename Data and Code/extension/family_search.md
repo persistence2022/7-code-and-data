@@ -1,6 +1,6 @@
 # Family crossings and changes in screening decisions
 
-Run from the directory containing `run_article.py` in an environment with Python and NumPy. Use an empty output directory. The calculations use the 17 m tower and the two marginal range spectra.
+Run from the directory containing `run_article.py` in an environment with Python and NumPy. Use an empty output directory. The calculations use the tower with a 17 m span and the two marginal range spectra.
 
     python -B extension/family_search.py . ../check_families
 
